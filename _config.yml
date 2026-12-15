@@ -33,7 +33,7 @@ author:
   location         : "Currently: Tsunoda Lab, Univ. of Tokyo"
   employer         : "MSc Bioinformatics, TUM &amp; LMU"
   uri              : # personal website URL
-  email            : "^^^^^.^^^^^^^^^@tum.de"
+  email            : "^^^^^.^^^^^^^^^@tum.de"  # masked on purpose (real local part hidden)
 
   # Academic profiles
   googlescholar    : "https://scholar.google.com/citations?user=grljZDMAAAAJ&hl=en"
