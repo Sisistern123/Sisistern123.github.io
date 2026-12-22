@@ -77,6 +77,8 @@ Projects
   * Multi-task model classifying complete vs. fragment and the fragment type,
     from ProtT5 embeddings
   * Supervised by Tobias Senoner &amp; Prof. Burkhard Rost
+* **[PPI — Residue-Level Pfam Domain Annotation](https://github.com/BetelgeuseBugFixer/PPI)** · Team project, TUM, 2025
+  * ProtENN2-style residual CNN labelling Pfam domains per residue; one-hot vs. ProtT5 embeddings
 * **[Signal Peptide Prediction](https://github.com/Moomboh/PBL-rost-2021-signal-peptides)** · Research project, RostLab, TUM, 2021–2022
   * Machine-learning model for signal peptide classification
   * Supervised by Prof. Burkhard Rost &amp; Dr. Konstantin Weißenow
