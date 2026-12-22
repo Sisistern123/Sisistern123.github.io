@@ -2,6 +2,8 @@
 title: "ProFold — End-to-End Protein Structure Prediction"
 excerpt: "An end-to-end differentiable framework predicting 3D protein structure directly from sequence, ~100× faster than ESMFold. Master's practical (Masterpraktikum) team project, 2025."
 collection: portfolio
+accent: "#1c7ed6"
+icon: "🪢"
 context: "Master's practical · TUM · 2025"
 repos:
   - name: "MaPra2025"

@@ -2,6 +2,8 @@
 title: "ToxFam — Predicting Animal Toxin Protein Families"
 excerpt: "A toxin protein-family classifier reaching ~98% accuracy using ProtT5 protein language model embeddings. Bachelor's thesis (graded 1.0), continued at RostLab, TUM."
 collection: portfolio
+accent: "#2f9e44"
+icon: "🐍"
 context: "Bachelor's thesis · RostLab, TUM · 2024–2026"
 repos:
   - name: "ToxFam"

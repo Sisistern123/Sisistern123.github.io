@@ -2,6 +2,8 @@
 title: "OncoTox — Predicting Anti-Cancer Drug Efficacy"
 excerpt: "Multi-task deep learning that predicts per-drug cancer cell viability from single-cell RNA-seq. Research project at the Tsunoda Lab, University of Tokyo (2026)."
 collection: portfolio
+accent: "#e8590c"
+icon: "💊"
 context: "Research project · Tsunoda Lab, University of Tokyo · 2026"
 link: https://github.com/Sisistern123/OncoTox
 repos:

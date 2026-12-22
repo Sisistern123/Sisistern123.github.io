@@ -1,0 +1,3 @@
+{% comment %} the coloured icon tile of a portfolio project (front matter: icon or icon_img, accent) {% endcomment %}
+{% assign d = include.doc %}
+{% if d.icon_img or d.icon %}<span class="project-icon" aria-hidden="true">{% if d.icon_img %}<img src="{{ d.icon_img | relative_url }}" alt="">{% else %}{{ d.icon }}{% endif %}</span>{% endif %}

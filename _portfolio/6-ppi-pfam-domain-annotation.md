@@ -2,6 +2,8 @@
 title: "PPI — Residue-Level Pfam Domain Annotation"
 excerpt: "A ProtENN2-style residual CNN that labels every residue of a protein with its Pfam domain family, comparing one-hot sequence input with ProtT5 embeddings. Team project, TUM (2025)."
 collection: portfolio
+accent: "#7048e8"
+icon: "🏷️"
 context: "Team project · TUM · 2025"
 link: https://github.com/BetelgeuseBugFixer/PPI
 repos:

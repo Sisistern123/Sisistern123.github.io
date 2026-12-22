@@ -2,6 +2,8 @@
 title: "ML Map (hackaTUM 2026) — A Knowledge Map Built from Lectures"
 excerpt: "Hackathon project: AI agents read lecture slides, exercises and readings and build one connected map of the subject matter itself, its concepts and how they relate across courses, with every statement traced to its slide. I built the data-processing pipeline; the project grew into my ML Map. Both have a public demo."
 collection: portfolio
+accent: "#8b5cf6"
+icon_img: "/ml-map/img/icon/axolotl-128.png"
 context: "Hackathon project · hackaTUM 2026 · team of four"
 repos:
   - name: "data-processing"

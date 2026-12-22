@@ -2,6 +2,8 @@
 title: "Mutation Design with Protein Language Models"
 excerpt: "Scoring every possible mutation of a protein with three models (VESPA, ESM-3, ProteinMPNN), then combining them into a consensus ranking and an order list of 40 single and double mutants for the lab."
 collection: portfolio
+accent: "#0ca678"
+icon: "🧪"
 context: "Project · 2025"
 repos:
   - name: "test_logodds"

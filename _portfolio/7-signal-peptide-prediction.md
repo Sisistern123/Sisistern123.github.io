@@ -2,6 +2,8 @@
 title: "Signal Peptide Prediction"
 excerpt: "A machine-learning model for classifying signal peptides from protein sequence data. Project at RostLab, TUM."
 collection: portfolio
+accent: "#1098ad"
+icon: "📮"
 redirect_from:
   - /portfolio/6-signal-peptide-prediction/
 context: "Research project · RostLab, TUM · 2021–2022"
