@@ -4,7 +4,19 @@ permalink: /fun/othello/
 author_profile: true
 ---
 
-<p class="oth-intro">The first game I programmed, in Java with a JavaFX interface (2022), now playable in the browser. Black starts; place a stone so that it sandwiches your opponent's stones in a line, and they flip to your colour. Dots show your legal moves. <a href="https://github.com/Sisistern123/Othello22">Original Java code</a></p>
+<p class="oth-intro">The first game I programmed, in Java with a JavaFX interface (2022). JavaFX can't run in a browser, so the game here is a JavaScript port of my code: the rules from <code>Othello.java</code> and the computer opponent from <code>KI.java</code> (it picks the move with the best square weight), with the window rebuilt from <code>GUIRunner.java</code>. You can switch to a modern look below the board.</p>
+<p class="oth-intro">Black starts. Place a stone so that it sandwiches your opponent's stones in a line, and they flip to your colour. Outlined squares are legal moves.</p>
 
 <div id="othello" class="othello"></div>
+
+<h2 class="oth-src-title">The original code</h2>
+<p class="oth-intro">Unchanged, from <a href="https://github.com/Sisistern123/Othello22">github.com/Sisistern123/Othello22</a>:</p>
+{% assign java = "Othello.java|game logic: board, legal moves, flipping, passing, scoring;KI.java|computer opponent: square-weight strategy;GUIRunner.java|JavaFX interface: window, buttons, dialogs;Runner.java|console runner" | split: ";" %}
+{% for f in java %}{% assign p = f | split: "|" %}
+<details class="oth-src" data-java-src="{{ '/assets/othello22/' | append: p[0] | relative_url }}">
+  <summary><code>{{ p[0] }}</code> <span>{{ p[1] }}</span></summary>
+  <pre><code class="language-java">Loading…</code></pre>
+</details>
+{% endfor %}
+
 <script src="{{ '/assets/js/othello.js' | relative_url }}"></script>
