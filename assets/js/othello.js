@@ -355,6 +355,10 @@
     } else {
       //geht nur rein, wenn gepasst wird
       passed();
+      // Fix (not in the 2022 code): hand the turn to the AI first. The original went straight to
+      // guiSwitchPlayer(aiMove), which played the AI's move as black (illegal, so it was dropped)
+      // and left the human playing white afterwards.
+      othello.guiSwitchPlayer();
       var aiMove2 = aiAnswer(null);
       if (aiMove2 != null) {
         othello.guiSwitchPlayer(aiMove2.x, aiMove2.y);
@@ -649,5 +653,8 @@
   });
 
   // for the equivalence test against the Java classes
-  window.__othello22 = { Othello: Othello, KI: KI, Move: Move, JavaRandom: JavaRandom };
+  window.__othello22 = {
+    Othello: Othello, KI: KI, Move: Move, JavaRandom: JavaRandom,
+    debug: { start: start, handle: handle, state: function () { return { othello: othello, hello: hello, messages: messages }; } }
+  };
 })();
