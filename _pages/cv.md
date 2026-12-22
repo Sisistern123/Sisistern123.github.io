@@ -51,7 +51,7 @@ Publications
 
 Projects
 ======
-* **Lecture Graph — A Living Knowledge Map of TUM** · Hackathon project, hackaTUM 2026
+* **ML Map (hackaTUM 2026) — A Knowledge Map Built from Lectures** · Hackathon project, hackaTUM 2026
   * Built the data-processing pipeline ([hackatum26/data-processing](https://github.com/hackatum26/data-processing)):
     AI agents (AWS Bedrock) turn uploaded lecture slides, exercises and readings into
     slide-referenced summaries and a cross-course concept graph (MongoDB, Neo4j, S3)

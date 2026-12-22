@@ -382,7 +382,9 @@ body {
 }
 
 .page__content a.fun-tile,
-a.fun-tile {
+a.fun-tile,
+.page__content .fun-tile--split,
+.fun-tile--split {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -444,8 +446,44 @@ a.fun-tile {
   background: linear-gradient(135deg, #6d28d9, #db2777);
 }
 
-.fun-tile--lgraph {
-  background: linear-gradient(135deg, #1d4ed8, #0891b2);
+.oth-btn-sub {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.fun-tile__img {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.25rem;
+  border-radius: 14px;
+}
+
+// a tile with two links instead of being one link
+.fun-tile--split {
+  cursor: default;
+}
+
+.fun-tile__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.fun-tile__buttons a {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff !important;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-decoration: none !important;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.36);
+  }
 }
 
 .fun-tile--akasha {
@@ -627,236 +665,6 @@ a.fun-tile {
   justify-content: center;
   gap: 0.6rem;
   margin-top: 1rem;
-}
-
-/* ---------- Othello: original JavaFX look (GUIRunner.java, 1000×1000 window) ---------- */
-
-.othello--original {
-  max-width: 600px;
-}
-
-.ocl {
-  container-type: inline-size;
-}
-
-.ocl-window {
-  --u: calc(100cqw / 1000); // one JavaFX pixel
-  position: relative;
-  width: 100cqw;
-  height: calc(1000 * var(--u));
-  overflow: hidden;
-  background: #006400; // Color.DARKGREEN
-  font-family: Arial, Helvetica, sans-serif;
-  color: #000;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  border-radius: 6px;
-}
-
-.ocl-head {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: calc(150 * var(--u));
-  background: #228b22; // Color.FORESTGREEN
-}
-
-.ocl-title,
-.ocl-score {
-  position: absolute;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.ocl-title {
-  left: calc(369 * var(--u));
-  top: calc(14 * var(--u));
-  font-size: calc(53 * var(--u));
-}
-
-.ocl-score {
-  top: calc(68 * var(--u));
-  font-size: calc(35 * var(--u));
-}
-
-.ocl-score--black { left: calc(170 * var(--u)); }
-.ocl-score--white { left: calc(685 * var(--u)); }
-
-.ocl-circle {
-  position: absolute;
-  top: calc(48 * var(--u)); // centre y 85, radius 37
-  width: calc(74 * var(--u));
-  height: calc(74 * var(--u));
-  border-radius: 50%;
-}
-
-.ocl-circle--black { left: calc(62 * var(--u)); background: #000; }
-.ocl-circle--white { left: calc(766 * var(--u)); background: #fff; }
-
-.ocl-divider {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(150 * var(--u));
-  height: calc(6 * var(--u));
-  background: linear-gradient(#f4f4f4, #dadada);
-  border-top: 1px solid #b5b5b5;
-  border-bottom: 1px solid #b5b5b5;
-}
-
-.ocl-grid {
-  position: absolute;
-  left: calc(100 * var(--u));
-  top: calc(178 * var(--u));
-  width: calc(800 * var(--u));
-  height: calc(800 * var(--u));
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-}
-
-// JavaFX "Modena" default button
-.ocl-btn {
-  position: relative;
-  padding: 0;
-  margin: 0;
-  border: 1px solid #b5b5b5;
-  border-radius: 3px;
-  background: linear-gradient(to bottom, #fdfdfd 0%, #f1f1f1 75%, #e2e2e2 100%);
-  box-shadow: inset 0 1px 0 #fff;
-  cursor: default;
-
-  &:hover {
-    background: linear-gradient(to bottom, #ffffff 0%, #f8f8f8 75%, #ececec 100%);
-  }
-
-  &:focus-visible {
-    outline: 2px solid #039ed3;
-    outline-offset: -2px;
-  }
-}
-
-.ocl-stone {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-}
-
-.ocl-stone--black { background: #000; }
-.ocl-stone--white { background: #fff; }
-
-// drawRectangle(): 98×98, black stroke, width 3
-.ocl-legal {
-  position: absolute;
-  inset: 1%;
-  border: calc(3 * var(--u)) solid #000;
-}
-
-.ocl-btn:has(.ocl-legal) {
-  cursor: pointer;
-}
-
-// JavaFX Alert
-.ocl-shade {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.18);
-  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
-  font-size: unquote("max(12px, calc(26 * var(--u)))");
-}
-
-.ocl-dialog {
-  width: 72%;
-  background: #f4f4f4;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  border: 1px solid #9a9a9a;
-}
-
-.ocl-dialog-bar {
-  position: relative;
-  padding: 0.35em 0.6em;
-  text-align: center;
-  font-weight: 600;
-  font-size: 0.9em;
-  background: linear-gradient(#ebebeb, #d5d5d5);
-  border-bottom: 1px solid #b0b0b0;
-}
-
-.ocl-dots {
-  position: absolute;
-  left: 0.6em;
-  top: 50%;
-  width: 0.7em;
-  height: 0.7em;
-  margin-top: -0.35em;
-  border-radius: 50%;
-  background: #ff5f57;
-  box-shadow: 1.1em 0 0 #febc2e, 2.2em 0 0 #28c840;
-}
-
-.ocl-dialog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  padding: 0.9em 1em;
-  background: linear-gradient(#ececec, #dcdcdc);
-  border-bottom: 1px solid #c4c4c4;
-  font-size: 1.05em;
-}
-
-.ocl-dialog-body {
-  display: flex;
-  align-items: center;
-  gap: 0.8em;
-  padding: 1em;
-  min-height: 2.5em;
-}
-
-.ocl-icon {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.9em;
-  height: 1.9em;
-  border-radius: 50%;
-  color: #fff;
-  font-weight: 700;
-  font-family: Georgia, serif;
-  background: radial-gradient(circle at 35% 30%, #6fb6f4, #1a6fc9);
-}
-
-.ocl-dialog-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5em;
-  padding: 0 1em 1em;
-}
-
-.ocl-dbtn {
-  font: inherit;
-  font-size: 0.95em;
-  padding: 0.3em 0.9em;
-  border: 1px solid #b5b5b5;
-  border-radius: 4px;
-  background: linear-gradient(#fdfdfd, #e6e6e6);
-  color: #000;
-  cursor: pointer;
-}
-
-.ocl-dbtn--default {
-  border-color: #2b6fb6;
-  background: linear-gradient(#8ac2f2, #3e8ad8);
-  color: #fff;
-}
-
-.oth-btn--ghost {
-  background: transparent;
-  font-weight: 500;
 }
 
 .oth-controls {

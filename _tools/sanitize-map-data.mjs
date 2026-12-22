@@ -7,10 +7,15 @@
 // (`_tools/` starts with an underscore, so Jekyll does not publish it.)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
-const [, , inFile, outFile] = process.argv
+const [, , inFile, outFile, ...flags] = process.argv
+// --keep-questions: keep the old-exam question items (their text is in questions.json)
+const keepQuestions = flags.includes('--keep-questions')
 const data = JSON.parse(readFileSync(inFile, 'utf8'))
 
-const DROP = new Set(['slides', 'notes', 'exercise', 'solution', 'exam', 'notebook', 'question', 'pending'])
+const DROP = new Set(['slides', 'notes', 'exercise', 'solution', 'exam', 'notebook', 'pending'])
+if (!keepQuestions) DROP.add('question')
+// question items mention their exam by name, so the coursework filter skips them when they are kept
+const isCoursework = (it) => !(keepQuestions && it.t === 'question') && COURSEWORK.test(it.md)
 
 // [text](<path.pdf#page=3>) or [text](path.ipynb) → text ; links to course files lose their target
 // (course paths contain brackets, e.g. "Maschinelles Lernen (TUM)/…", so the <…> form is matched separately)
@@ -56,7 +61,7 @@ for (const node of data.nodes) {
     const keep = []
     remap[course] = {}
     ;(mat.items ?? []).forEach((it, i) => {
-      if (DROP.has(it.t) || COURSEWORK.test(it.md)) return droppedItems++
+      if (DROP.has(it.t) || isCoursework(it)) return droppedItems++
       remap[course][i] = keep.length
       keep.push({ ...it, md: strip(it.md) })
     })
@@ -65,12 +70,12 @@ for (const node of data.nodes) {
     for (const topic of mat.topics ?? []) {
       const before = topic.items.length
       topic.items = topic.items
-        .filter((it) => !DROP.has(it.t) && !COURSEWORK.test(it.md))
+        .filter((it) => !DROP.has(it.t) && !isCoursework(it))
         .map((it) => ({ ...it, md: strip(it.md) }))
       droppedItems += before - topic.items.length
       if (topic.about) topic.about = dropCourseworkSentences(strip(topic.about))
       topic.title = topic.title.replace(/\s*\((Blatt|Sheet)[^)]*\)/gi, '')
-      topic.exams = 0
+      if (!keepQuestions) topic.exams = 0
     }
   }
   node._remap = remap
@@ -93,7 +98,7 @@ for (const n of data.nodes) delete n._remap
 
 for (const g of data.glossary ?? []) g.def = strip(g.def)
 delete data.practice
-data.starMinExams = 1e9 // no "asked in many old exams" stars
+if (!keepQuestions) data.starMinExams = 1e9 // no "asked in many old exams" stars
 
 writeFileSync(outFile, JSON.stringify(data))
 

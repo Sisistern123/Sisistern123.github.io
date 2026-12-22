@@ -23,8 +23,8 @@ Forchheim as a working student in **data analytics, reporting &amp; AI**.
   metrics.
 * Research stay at the **Tsunoda Lab, University of Tokyo** (March–August 2026), on
   machine learning for anti-cancer drug-response prediction.
-* Built the AI-agent data pipeline behind **Lecture Graph** at **hackaTUM 2026**, a
-  living knowledge map of TUM's lectures (see [Portfolio](/portfolio/)).
+* Built the AI-agent data pipeline behind **ML Map (hackaTUM 2026)**, a
+  living knowledge map built from TUM's lectures (see [Portfolio](/portfolio/)).
 * Bachelor's thesis graded **1.0** (top mark) — animal toxin protein-family
   prediction (~98% accuracy with ProtT5 embeddings), now extended toward a publication.
 * Hands-on with modern protein and genomic ML — ProtT5/ESM, scGPT, and genomic

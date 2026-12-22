@@ -19,18 +19,15 @@ A little corner for the non-academic stuff.
     <span class="fun-tile__text">The first game I programmed (Java, 2022). Play a friend or my computer opponent.</span>
     <span class="fun-tile__tag">Play ▸</span>
   </a>
-  <a class="fun-tile fun-tile--mlmap" href="/ml-map/">
-    <span class="fun-tile__icon">🧠</span>
+  <div class="fun-tile fun-tile--mlmap fun-tile--split">
+    <img class="fun-tile__img" src="/ml-map/img/icon/axolotl-128.png" alt="" width="56" height="56">
     <span class="fun-tile__title">ML Map</span>
-    <span class="fun-tile__text">My interactive map of machine learning models and concepts. Public demo; the course material stays private.</span>
-    <span class="fun-tile__tag">Demo ▸</span>
-  </a>
-  <a class="fun-tile fun-tile--lgraph" href="/lecture-graph/">
-    <span class="fun-tile__icon">🕸️</span>
-    <span class="fun-tile__title">Lecture Graph</span>
-    <span class="fun-tile__text">Our hackaTUM 2026 frontend, the version ML Map grew out of.</span>
-    <span class="fun-tile__tag">Demo ▸</span>
-  </a>
+    <span class="fun-tile__text">An interactive knowledge map of machine learning, built from TUM lectures. It started at hackaTUM 2026; my version grew out of it.</span>
+    <span class="fun-tile__buttons">
+      <a href="/ml-map/">My version ▸</a>
+      <a href="/ml-map-hackatum-2026/">hackaTUM 2026 ▸</a>
+    </span>
+  </div>
   <a class="fun-tile fun-tile--akasha" href="https://akasha.cv/profile/734569340">
     <span class="fun-tile__icon">✦</span>
     <span class="fun-tile__title">Akasha</span>

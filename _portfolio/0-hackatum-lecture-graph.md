@@ -1,5 +1,5 @@
 ---
-title: "Lecture Graph — A Knowledge Map Built from Lectures"
+title: "ML Map (hackaTUM 2026) — A Knowledge Map Built from Lectures"
 excerpt: "Hackathon project: AI agents read lecture slides, exercises and readings and build one connected map of the subject matter itself, its concepts and how they relate across courses, with every statement traced to its slide. I built the data-processing pipeline; the project grew into my ML Map. Both have a public demo."
 collection: portfolio
 context: "Hackathon project · hackaTUM 2026 · team of four"
@@ -35,7 +35,8 @@ is linked back to the slide it came from, and the professors review it.
 
 **Frontend** ([hackatum26/frontend](https://github.com/hackatum26/frontend)): an
 interactive map of a field's concepts and methods, plus a view of which lecture
-covers what (React, TypeScript). **[Try the demo ▸](/lecture-graph/)**
+covers what, and a quiz game with a mascot, a card deck and a little market
+(React, TypeScript). **[Try the demo ▸](/ml-map-hackatum-2026/)**
 
 **What it became: my ML Map** (private repository). My own, updated version: an
 interactive map of machine learning models and concepts, from kNN and SVMs to

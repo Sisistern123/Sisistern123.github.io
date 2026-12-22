@@ -1,36 +1,7 @@
-<!doctype html>
-<html lang="en">
-  <head>
-  <meta name="robots" content="noindex">
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/lecture-graph/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lecture Graph</title>
-    <script>
-      // Set the theme class before first paint so there's no flash of the wrong theme.
-      ;(function () {
-        var stored = localStorage.getItem('lecture-graph-theme')
-        var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-        document.documentElement.classList.toggle('dark', dark)
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-      })()
-    </script>
-    <script type="module" crossorigin src="/lecture-graph/assets/index-D2tJJcY1.js"></script>
-    <link rel="stylesheet" crossorigin href="/lecture-graph/assets/index-TkumsTjq.css">
-  </head>
-  <body><div style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:99999;background:#6d28d9;color:#fff;font:600 13px/1.3 -apple-system,system-ui,sans-serif;padding:7px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap">Lecture Graph (hackaTUM 2026) · public demo, course material removed · <a href="/fun/" style="color:#fff">back to my site</a></div>
-    <div id="root"></div>
-  <script>
-  // public demo: the quiz needs the private course material, so hide its entry point
-  (function () {
-    function hide() {
-      document.querySelectorAll('button, a').forEach(function (e) {
-        if (e.textContent.replace(/^[^A-Za-z]+/, '').trim() === 'Quiz') e.style.display = 'none';
-      });
-    }
-    new MutationObserver(hide).observe(document.documentElement, { childList: true, subtree: true });
-    hide();
-  })();
-</script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="/ml-map-hackatum-2026/">
+<meta http-equiv="refresh" content="0; url=/ml-map-hackatum-2026/">
+<script>location.replace('/ml-map-hackatum-2026/' + location.hash)</script>
+</head><body><a href="/ml-map-hackatum-2026/">ML Map (hackaTUM 2026)</a></body></html>
