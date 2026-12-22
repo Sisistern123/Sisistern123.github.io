@@ -40,9 +40,11 @@ interactive map of a field's concepts and methods, plus a view of which lecture
 covers what, and a quiz game with a mascot, a card deck and a little market
 (React, TypeScript). **[Try the demo ▸](/ml-map-hackatum-2026/)**
 
-**What it became: my ML Map** (private repository). My own, updated version: an
-interactive map of machine learning models and concepts, from kNN and SVMs to
+**What it became: my mini ML Map** (private repository). My own, smaller version:
+an interactive map of machine learning models and concepts, from kNN and SVMs to
 Transformers and generative models, with explanations, tags, a concept matrix and
-a glossary, built from the content of several TUM courses. The repository stays
+a glossary, built from the content of several TUM courses. **It has no automated
+agentic data-processing pipeline:** the content lives in text files that a build
+script turns into the map, instead of AI agents processing uploaded lectures. The repository stays
 private because it also links the courses' slides, exercises and old exams, which
 aren't public. **[Try the public demo ▸](/ml-map/)** (course material removed)

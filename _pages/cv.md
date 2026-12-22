@@ -56,7 +56,7 @@ Projects
     AI agents (AWS Bedrock) turn uploaded lecture slides, exercises and readings into
     slide-referenced summaries and a cross-course concept graph (MongoDB, Neo4j, S3)
   * Interactive map frontend: [hackatum26/frontend](https://github.com/hackatum26/frontend);
-    grew into my ML Map, an interactive map of ML models and concepts built from TUM course content · *private repository*
+    grew into my mini ML Map, an interactive map of ML models and concepts built from TUM course content, without the agentic pipeline · *private repository*
 * **[OncoTox — Predicting Anti-Cancer Drug Efficacy](https://github.com/Sisistern123/OncoTox)** · Research project, Tsunoda Lab, University of Tokyo, 2026
   * Multi-task model predicting per-drug cancer cell viability from single-cell
     RNA-seq (CTRPv2 drug response, scGPT embeddings)

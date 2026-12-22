@@ -22,9 +22,9 @@ A little corner for the non-academic stuff.
   <div class="fun-tile fun-tile--mlmap fun-tile--split">
     <img class="fun-tile__img" src="/ml-map/img/icon/axolotl-128.png" alt="" width="56" height="56">
     <span class="fun-tile__title">ML Map</span>
-    <span class="fun-tile__text">An interactive knowledge map of machine learning, built from TUM lectures. It started at hackaTUM 2026; my version grew out of it.</span>
+    <span class="fun-tile__text">An interactive knowledge map of machine learning, built from TUM lectures. The hackaTUM 2026 version fills it with an automated agentic data pipeline; my mini version grew out of it and has <strong>no agentic pipeline</strong>.</span>
     <span class="fun-tile__buttons">
-      <a href="/ml-map/">My version ▸</a>
+      <a href="/ml-map/">My mini version ▸</a>
       <a href="/ml-map-hackatum-2026/">hackaTUM 2026 ▸</a>
     </span>
   </div>
