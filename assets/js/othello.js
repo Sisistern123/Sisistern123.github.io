@@ -370,8 +370,9 @@
     return afterPlayer;
   }
 
+  // always opens in the modern look; the switch to the original look lasts until the page is left
   var skin = 'modern', dialogs = [];
-  try { skin = localStorage.getItem('othello.skin') || 'modern'; } catch (e) { /* private mode */ }
+  try { localStorage.removeItem('othello.skin'); } catch (e) { /* older versions remembered the look */ }
 
   function handle(row, column) {
     if (!othello || othello.isGameEnd() || busy || dialogs.length) return;
@@ -627,7 +628,6 @@
     var sw = el('button', 'oth-btn oth-btn--ghost', skin === 'modern' ? 'Switch to original look (2022)' : 'Switch to modern look');
     sw.onclick = function () {
       skin = skin === 'modern' ? 'original' : 'modern';
-      try { localStorage.setItem('othello.skin', skin); } catch (e) { /* ignore */ }
       dialogs = [];
       busy = false;
       shownBoard = null;
