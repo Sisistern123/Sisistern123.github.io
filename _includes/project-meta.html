@@ -1,0 +1,24 @@
+{% comment %}
+  Portfolio item meta: a "what it was" line (front matter `context`) and the
+  project's repositories (front matter `repos`: name, url, note, private).
+  Private repositories are listed with a badge but not linked.
+{% endcomment %}
+{% assign doc = include.doc %}
+{% if doc.context %}
+  <p class="project-context"><i class="fas fa-fw fa-briefcase" aria-hidden="true"></i> {{ doc.context }}</p>
+{% endif %}
+{% if doc.repos %}
+  <ul class="project-repos">
+    {% for repo in doc.repos %}
+      <li class="repo-chip{% if repo.private %} repo-chip--private{% endif %}">
+        {% if repo.url and repo.private != true %}
+          <a href="{{ repo.url }}"><i class="fab fa-github" aria-hidden="true"></i> {{ repo.name }}</a>
+        {% else %}
+          <span><i class="fas fa-lock" aria-hidden="true"></i> {{ repo.name }}</span>
+        {% endif %}
+        {% if repo.note %}<span class="repo-chip__note">{{ repo.note }}</span>{% endif %}
+        {% if repo.private %}<span class="repo-chip__badge">Private</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

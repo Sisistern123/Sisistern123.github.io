@@ -34,25 +34,25 @@ $navicon-height             : 4px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Dark theme: true black with raised grey cards and a violet accent */
+/* Dark theme: the site's dark purple, with slightly lighter purple cards */
 html[data-theme="dark"] {
-    --global-base-color                 : #000000;
-    --global-bg-color                   : #000000;
-    --global-card-bg-color              : #1c1c1e;
-    --global-accent-soft-color          : #2a2140;
-    --global-footer-bg-color            : #000000;
-    --global-border-color               : #2c2c2e;
-    --global-dark-border-color          : #3a3a3c;
-    --global-code-background-color      : #2c2c2e;
-    --global-code-text-color            : #f2f2f7;
-    --global-fig-caption-color          : #98989d;
+    --global-base-color                 : #{$background};
+    --global-bg-color                   : #{$background};
+    --global-card-bg-color              : #1a1033;
+    --global-accent-soft-color          : #2c1f52;
+    --global-footer-bg-color            : #{$background};
+    --global-border-color               : #2a1f47;
+    --global-dark-border-color          : #3a2d5e;
+    --global-code-background-color      : #241843;
+    --global-code-text-color            : #{$text};
+    --global-fig-caption-color          : #{$text-muted};
     --global-link-color                 : #{$link};
     --global-link-color-hover           : #{$link-hover};
     --global-link-color-visited         : #{$link};
-    --global-masthead-link-color        : #f2f2f7;
+    --global-masthead-link-color        : #{$text};
     --global-masthead-link-color-hover  : #{$link};
-    --global-text-color                 : #f2f2f7;
-    --global-text-color-light           : #98989d;
-    --global-thead-color                : #2c2c2e;
+    --global-text-color                 : #{$text};
+    --global-text-color-light           : #{$text-muted};
+    --global-thead-color                : #241843;
     --global-shadow                     : none;
 }

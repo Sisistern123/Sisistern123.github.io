@@ -3,11 +3,21 @@ layout: archive
 title: "CV"
 permalink: /cv/
 author_profile: true
+robots: "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
+sitemap: false
 redirect_from:
   - /resume
 ---
 
 {% include base_path %}
+
+{% comment %}
+  The CV is kept away from scrapers: the rendered HTML is written into the page
+  reversed, and a small script turns it back in the browser. People (and screen
+  readers) see the normal CV; tools that read the raw HTML only see scrambled text.
+  Edit the CV as usual between the capture tags below.
+{% endcomment %}
+{% capture cv_markdown %}
 
 Education
 ======
@@ -19,8 +29,9 @@ Education
   * Key areas: genomics, transcriptomics, proteomics, machine learning, deep
     learning, statistical and high-throughput data analysis
 
-Research experience
+Experience
 ======
+* **From Jan 2027 · Working Student, Data Analytics, Reporting &amp; AI**, Siemens Healthineers, Forchheim
 * **Mar 2026 – Aug 2026 · Visiting Researcher**, Tsunoda Lab, University of Tokyo (Todai)
   * Predicting anti-cancer drug efficacy scores using machine learning
 * **Mar 2024 – Mar 2026 · Research Assistant**, [RostLab](https://www.cs.cit.tum.de/bio/home/), TUM (Munich)
@@ -40,7 +51,13 @@ Publications
 
 Projects
 ======
-* **OncoTox — Predicting Anti-Cancer Drug Efficacy** · Research project, Tsunoda Lab, University of Tokyo, 2026 · *private repository*
+* **Lecture Graph — A Living Knowledge Map of TUM** · Hackathon project, hackaTUM 2026
+  * Built the data-processing pipeline ([hackatum26/data-processing](https://github.com/hackatum26/data-processing)):
+    AI agents (AWS Bedrock) turn uploaded lecture slides, exercises and readings into
+    slide-referenced summaries and a cross-course concept graph (MongoDB, Neo4j, S3)
+  * Interactive map frontend: [hackatum26/frontend](https://github.com/hackatum26/frontend);
+    grew into my ML Map, an interactive map of ML models and concepts across four TUM courses · *private repository*
+* **[OncoTox — Predicting Anti-Cancer Drug Efficacy](https://github.com/Sisistern123/OncoTox)** · Research project, Tsunoda Lab, University of Tokyo, 2026
   * Multi-task model predicting per-drug cancer cell viability from single-cell
     RNA-seq (CTRPv2 drug response, scGPT embeddings)
   * Supervised by Prof. Tsunoda &amp; Dr. Artem Lysenko
@@ -80,3 +97,15 @@ Service and leadership
 ======
 * **Bioinformatics Student Representative** — represented student interests and organized student events
 * **Student Senator, LMU** — contributed to university-wide decision-making and student welfare, and managed student body finances
+{% endcapture %}
+{% capture newline %}
+{% endcapture %}
+{% assign cv_html = cv_markdown | markdownify | replace: newline, " " | split: "" | reverse | join: "" %}
+<div id="cv-content" data-cv="{{ cv_html | escape }}"></div>
+<noscript><p>Please enable JavaScript to view the CV.</p></noscript>
+<script>
+(function () {
+  var el = document.getElementById("cv-content");
+  el.innerHTML = Array.from(el.getAttribute("data-cv")).reverse().join("");
+})();
+</script>
