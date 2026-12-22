@@ -1,6 +1,6 @@
 ---
-title: "Lecture Graph — A Living Knowledge Map of TUM"
-excerpt: "Hackathon project: AI agents turn uploaded lecture slides, exercises and readings into a connected, slide-referenced wiki and concept map. I built the data-processing pipeline; the project grew into my ML Map."
+title: "Lecture Graph — A Knowledge Map Built from Lectures"
+excerpt: "Hackathon project: AI agents read lecture slides, exercises and readings and build one connected map of the subject matter itself, its concepts and how they relate across courses, with every statement traced to its slide. I built the data-processing pipeline; the project grew into my ML Map. Both have a public demo."
 collection: portfolio
 context: "Hackathon project · hackaTUM 2026 · team of four"
 repos:
@@ -16,10 +16,10 @@ repos:
 ---
 
 Built at **hackaTUM 2026** (November 2026) with a team of four. The idea: every
-lecture teaches its concepts in isolation, so **connect TUM's courses into one
-living knowledge map**, written only from the professors' own material, with
-every statement linked back to the slide it came from, and reviewed by the
-professors themselves.
+lecture teaches its concepts in isolation, so build **one living knowledge map
+of the subject matter itself**: the concepts, methods and how they relate across
+courses. It is written only from the professors' own material, every statement
+is linked back to the slide it came from, and the professors review it.
 
 **My part: the data-processing pipeline** ([hackatum26/data-processing](https://github.com/hackatum26/data-processing))
 
@@ -34,11 +34,12 @@ professors themselves.
 - Python, Docker Compose; seeded with Machine Learning, I2DL and Database Systems.
 
 **Frontend** ([hackatum26/frontend](https://github.com/hackatum26/frontend)): an
-interactive map of a field's topics plus a lecture-by-lecture view with exercises
-and old exam questions (React, TypeScript).
+interactive map of a field's concepts and methods, plus a view of which lecture
+covers what (React, TypeScript). **[Try the demo ▸](/lecture-graph/)**
 
-**What it became: my ML Map** (private repository). An interactive map of machine
-learning models and concepts across four TUM courses, from kNN and SVMs to
-Transformers and generative models, with tags, a concept matrix, and a
-lecture-by-lecture view linking slides, exercise sheets and old exam questions.
-It stays private because it builds on course exercises and exams that aren't public.
+**What it became: my ML Map** (private repository). My own, updated version: an
+interactive map of machine learning models and concepts, from kNN and SVMs to
+Transformers and generative models, with explanations, tags, a concept matrix and
+a glossary, built from the content of several TUM courses. The repository stays
+private because it also links the courses' slides, exercises and old exams, which
+aren't public. **[Try the public demo ▸](/ml-map/)** (course material removed)

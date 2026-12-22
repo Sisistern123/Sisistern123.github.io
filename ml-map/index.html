@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML Architecture Map</title>
+  <meta name="description" content="Interactive map of machine learning models and concepts, with lecture and tag filters, a concept matrix, a lecture-by-lecture view and links to course material.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // the stored light/dark choice (⚙ theme button), applied before first paint; none = follow the system
+    try { var t = JSON.parse(localStorage.getItem("mlmap.settings") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body><div style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:99999;background:#6d28d9;color:#fff;font:600 13px/1.3 -apple-system,system-ui,sans-serif;padding:7px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap">ML Map · public demo, course material removed · <a href="/fun/" style="color:#fff">back to my site</a></div>
+  <div id="app"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+<script>
+  // public demo: the exercise / exam / quiz views need the private course material, so hide their entry points
+  (function () {
+    var LABELS = ["Exercises & Exams"];
+    function hide() {
+      document.querySelectorAll('button, a').forEach(function (e) {
+        var t = e.textContent.replace(/^[^A-Za-z]+/, '').trim();
+        if (LABELS.some(function (l) { return t === l || t.indexOf(l + '\n') === 0 || (t.indexOf(l) === 0 && e.children.length > 1); })) e.style.display = 'none';
+      });
+    }
+    new MutationObserver(hide).observe(document.documentElement, { childList: true, subtree: true });
+    hide();
+  })();
+</script>
+</body>
+</html>

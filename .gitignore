@@ -22,3 +22,5 @@ vendor/
 # Local source CV (outdated draft, not published to the site).
 # The LaTeX CV source now lives in a separate private repo, not here.
 CV.pdf
+# names of private repos hidden from the map demos
+_tools/private-repos.local.txt

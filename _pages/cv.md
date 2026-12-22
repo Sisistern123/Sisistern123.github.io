@@ -56,12 +56,12 @@ Projects
     AI agents (AWS Bedrock) turn uploaded lecture slides, exercises and readings into
     slide-referenced summaries and a cross-course concept graph (MongoDB, Neo4j, S3)
   * Interactive map frontend: [hackatum26/frontend](https://github.com/hackatum26/frontend);
-    grew into my ML Map, an interactive map of ML models and concepts across four TUM courses · *private repository*
+    grew into my ML Map, an interactive map of ML models and concepts built from TUM course content · *private repository*
 * **[OncoTox — Predicting Anti-Cancer Drug Efficacy](https://github.com/Sisistern123/OncoTox)** · Research project, Tsunoda Lab, University of Tokyo, 2026
   * Multi-task model predicting per-drug cancer cell viability from single-cell
     RNA-seq (CTRPv2 drug response, scGPT embeddings)
   * Supervised by Prof. Tsunoda &amp; Dr. Artem Lysenko
-* **[ToxFam — Predicting Animal Toxin Protein Families](https://github.com/Sisistern123/ToxFam)** · Bachelor's thesis, RostLab, TUM, 2024–2025
+* **[ToxFam — Predicting Animal Toxin Protein Families](https://github.com/Sisistern123/ToxFam)** · Bachelor's thesis, RostLab, TUM, 2024–2026
   * Toxin protein-family classifier reaching ~98% accuracy from ProtT5 embeddings
     with optional NCBI taxonomy features; ongoing toward a publication
   * Supervised by Dr. Ivan Koludarov, Tobias Senoner &amp; Prof. Burkhard Rost
@@ -77,6 +77,9 @@ Projects
   * Multi-task model classifying complete vs. fragment and the fragment type,
     from ProtT5 embeddings
   * Supervised by Tobias Senoner &amp; Prof. Burkhard Rost
+* **Mutation Design with Protein Language Models** · Project, 2025 · *private repository*
+  * Scored every single and double mutant of a protein with VESPA, ESM-3 and
+    ProteinMPNN log-odds; consensus ranking into an order list of 40 variants
 * **[PPI — Residue-Level Pfam Domain Annotation](https://github.com/BetelgeuseBugFixer/PPI)** · Team project, TUM, 2025
   * ProtENN2-style residual CNN labelling Pfam domains per residue; one-hot vs. ProtT5 embeddings
 * **[Signal Peptide Prediction](https://github.com/Moomboh/PBL-rost-2021-signal-peptides)** · Research project, RostLab, TUM, 2021–2022
