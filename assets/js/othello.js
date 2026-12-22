@@ -4,7 +4,7 @@
  * Browsers can't run Java or JavaFX, so the code is translated to JavaScript line by line,
  * without changing the logic:
  *   - class Othello  = Game/Othello.java (board, legal moves, flipping, passing, winner)
- *   - class KI       = KI/KI.java, its square-weight strategy (nextMove)
+ *   - class KI       = KI/KI.java: guiNextMove (the JavaFX app's "random" AI) and nextMove (square weights)
  *   - clicked / aiClicked / handle = the click handling of GUI/GUIRunner.java
  * Only the interface is new (it replaces the JavaFX window and its Alert pop-ups).
  */
@@ -16,6 +16,20 @@
 
   // ---------- szte/mi/Move.java ----------
   function Move(x, y) { this.x = x; this.y = y; }
+
+  // ---------- java.util.Random (same numbers as Java for the same seed) ----------
+  var MULT = 0x5DEECE66Dn, ADD = 0xBn, MASK = (1n << 48n) - 1n;
+  function JavaRandom(seed) { this.seed = (BigInt(seed) ^ MULT) & MASK; }
+  JavaRandom.prototype.next = function (bits) {
+    this.seed = (this.seed * MULT + ADD) & MASK;
+    return Number(BigInt.asIntN(32, this.seed >> BigInt(48 - bits)));
+  };
+  JavaRandom.prototype.nextInt = function (bound) {
+    var r = this.next(31), m = bound - 1;
+    if ((bound & m) === 0) return Number((BigInt(bound) * BigInt(r)) >> 31n);
+    for (var u = r; ((u - (r = u % bound) + m) | 0) < 0; u = this.next(31));
+    return r;
+  };
 
   // ---------- Game/Othello.java ----------
   function Othello() {
@@ -253,6 +267,24 @@
     this.othello = new Othello();
   };
 
+  /** What the JavaFX app called: a "random" legal move (java.util.Random with seed 0). */
+  KI.prototype.guiNextMove = function (prevMove) {
+    var othello = this.othello;
+    if (prevMove != null) {
+      othello.setOpponent(this.opponent);
+      othello.directionFlip(this.opponent, new Move(prevMove.x, prevMove.y));
+    }
+    othello.guiCalcLegalMoves(this.player);
+    if (othello.getLegalMoves().length !== 0) {
+      var random = othello.getLegalMoves().length;
+      var r = new JavaRandom(0); //random move from legalMoves ArrayList
+      var randomMove = othello.getLegalMoves()[r.nextInt(random)];
+      if (randomMove != null) othello.directionFlip(this.player, randomMove);
+      return randomMove;
+    }
+    return null;
+  };
+
   /** The square-weight strategy (written for the szte.mi framework, which swaps x and y). */
   KI.prototype.nextMove = function (prevMove) {
     var othello = this.othello;
@@ -278,8 +310,10 @@
   function copyBoard() { return othello.getBoard().map(function (row) { return row.slice(); }); }
   function passed() { messages.push('player ' + othello.getPlayer() + ' passed.'); }
 
-  /** The computer's answer via KI.nextMove (GUI coordinates: x = row, y = column; KI swaps them). */
+  /** The computer's answer (GUI coordinates: x = row, y = column). */
   function aiAnswer(prevMove) {
+    if (mode === 'random') return hello.guiNextMove(prevMove);
+    // nextMove was written for the szte.mi framework, which swaps x and y
     var m = hello.nextMove(prevMove == null ? null : new Move(prevMove.y, prevMove.x));
     return m == null ? null : new Move(m.y, m.x);
   }
@@ -332,14 +366,21 @@
     return afterPlayer;
   }
 
+  var skin = 'modern', dialogs = [];
+  try { skin = localStorage.getItem('othello.skin') || 'modern'; } catch (e) { /* private mode */ }
+
   function handle(row, column) {
-    if (othello.isGameEnd() || busy) return;
+    if (!othello || othello.isGameEnd() || busy || dialogs.length) return;
     messages = [];
     var afterPlayer = mode === 'friend' ? null : aiClicked(row, column);
     if (mode === 'friend') clicked(row, column);
     othello.checkWinner();
-    if (afterPlayer) {
-      // the Java app answered instantly; here the computer's move appears after a short pause
+    if (skin === 'original') {
+      // the JavaFX app answered instantly and showed Alerts
+      messages.forEach(function (m) { dialogs.push(passDialog(m)); });
+      if (othello.isGameEnd()) dialogs.push(endDialog());
+      render();
+    } else if (afterPlayer) {
       busy = true;
       shownBoard = afterPlayer;
       render();
@@ -357,12 +398,39 @@
       hello.init(1);
     }
     messages = [];
+    dialogs = [];
     shownBoard = null;
     busy = false;
     render();
   }
 
-  // ---------- interface ----------
+  function winnerText() {
+    var b = othello.getBlackScore(), w = othello.getWhiteScore();
+    if (b > w) return (mode !== 'friend' ? 'Player' : 'Black') + ' has won with ' + b + ' stones.';
+    if (b < w) return (mode !== 'friend' ? 'AI' : 'White') + ' has won with ' + w + ' stones.';
+    return 'Draw.';
+  }
+
+  // the JavaFX Alerts, word for word
+  function modeDialog() {
+    return {
+      kind: 'confirm', title: 'Select mode',
+      header: 'Do you want to play against a friend or against an Artificial Intelligence?',
+      text: 'Choose your option.',
+      buttons: [
+        { label: 'friend', action: function () { start('friend'); } },
+        { label: 'Artificial Intelligence', primary: true, action: function () { start('random'); } },
+        { label: 'Weighted AI', action: function () { start('weights'); } },
+        // in the original, Cancel just opened the board without the AI
+        { label: 'Cancel', action: function () { start('friend'); } }
+      ]
+    };
+  }
+  function passDialog(text) { return { kind: 'info', title: 'Message', text: text, buttons: [{ label: 'OK', primary: true }] }; }
+  function endDialog() {
+    return { kind: 'info', title: 'Game has ended.', header: 'Who won?', text: winnerText(), buttons: [{ label: 'OK', primary: true }] };
+  }
+
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -374,22 +442,50 @@
     if (mode !== 'friend') return p === 1 ? 'You' : 'Computer';
     return p === 1 ? 'Black' : 'White';
   }
+  function count(board, p) {
+    var n = 0;
+    board.forEach(function (row) { row.forEach(function (v) { if (v === p) n++; }); });
+    return n;
+  }
+  function startBoard() { return new Othello().getBoard(); }
 
-  function renderPicker() {
-    var box = el('div', 'oth-picker');
-    box.appendChild(el('p', 'oth-question', 'Do you want to play against a friend or against an Artificial Intelligence?'));
-    var friend = el('button', 'oth-btn', '👥 Against a friend');
-    var ai = el('button', 'oth-btn oth-btn--primary', '🤖 Against the Artificial Intelligence');
-    friend.onclick = function () { start('friend'); };
-    ai.onclick = function () { start('ai'); };
-    box.appendChild(friend);
-    box.appendChild(ai);
-    root.appendChild(box);
+  /** Legal squares for the player to move: as in updateBoard(), via checkLegalMoves. */
+  function legalSquares(board) {
+    var legal = {}, any = false;
+    if (othello && !othello.isGameEnd() && !busy) {
+      for (var r = 0; r < 8; r++)
+        for (var c = 0; c < 8; c++)
+          if (board[r][c] === 0 && othello.checkLegalMoves(othello.getPlayer(), new Move(r, c))) { legal[r + ',' + c] = true; any = true; }
+    }
+    return { legal: legal, any: any };
   }
 
   function render() {
     root.innerHTML = '';
-    if (!mode) return renderPicker();
+    root.className = 'othello othello--' + skin;
+    if (skin === 'original') renderOriginal();
+    else renderModern();
+    renderControls();
+  }
+
+  function renderModern() {
+    if (!mode) {
+      var box = el('div', 'oth-picker');
+      box.appendChild(el('p', 'oth-question', 'Do you want to play against a friend or against an Artificial Intelligence?'));
+      [
+        ['friend', '👥 Against a friend', ''],
+        ['random', '🎲 Against the AI', 'KI.guiNextMove, as in my JavaFX app'],
+        ['weights', '🧠 Against the weighted AI', 'KI.nextMove: prefers corners and edges']
+      ].forEach(function (o, i) {
+        var b = el('button', 'oth-btn' + (i === 2 ? ' oth-btn--primary' : ''));
+        b.appendChild(el('span', '', o[1]));
+        if (o[2]) b.appendChild(el('small', 'oth-btn-sub', o[2]));
+        b.onclick = function () { start(o[0]); };
+        box.appendChild(b);
+      });
+      root.appendChild(box);
+      return;
+    }
     var board = shownBoard || othello.getBoard();
     var over = othello.isGameEnd();
     var turn = busy ? 2 : othello.getPlayer();
@@ -399,39 +495,23 @@
       var s = el('div', 'oth-score' + (!over && turn === p ? ' oth-score--turn' : ''));
       s.appendChild(disc(p));
       s.appendChild(el('span', 'oth-score-name', name(p)));
-      var n = 0;
-      board.forEach(function (row) { row.forEach(function (v) { if (v === p) n++; }); });
-      s.appendChild(el('span', 'oth-score-num', String(n)));
+      s.appendChild(el('span', 'oth-score-num', String(count(board, p))));
       bar.appendChild(s);
     });
     root.appendChild(bar);
 
-    var status;
-    if (over) {
-      var b = othello.getBlackScore(), w = othello.getWhiteScore();
-      if (b > w) status = (mode !== 'friend' ? 'Player' : 'Black') + ' has won with ' + b + ' stones.';
-      else if (b < w) status = (mode !== 'friend' ? 'AI' : 'White') + ' has won with ' + w + ' stones.';
-      else status = 'Draw.';
-    } else if (busy) status = 'The AI is thinking…';
-    else status = mode !== 'friend' ? 'Your turn' : name(othello.getPlayer()) + "'s turn";
+    var status = over ? winnerText() : busy ? 'The AI is thinking…' : mode !== 'friend' ? 'Your turn' : name(othello.getPlayer()) + "'s turn";
     var st = el('p', 'oth-status' + (over ? ' oth-status--over' : ''), status);
     st.setAttribute('aria-live', 'polite');
     root.appendChild(st);
     if (messages.length && !busy) root.appendChild(el('p', 'oth-notice', messages.join(' ')));
 
-    // which empty squares are legal: as in updateBoard(), via checkLegalMoves
-    var legal = {}, any = false;
-    if (!over && !busy) {
-      for (var r = 0; r < 8; r++)
-        for (var c = 0; c < 8; c++)
-          if (board[r][c] === 0 && othello.checkLegalMoves(othello.getPlayer(), new Move(r, c))) { legal[r + ',' + c] = true; any = true; }
-    }
-
+    var ls = legalSquares(board);
     var grid = el('div', 'oth-board');
     for (var r2 = 0; r2 < 8; r2++)
       for (var c2 = 0; c2 < 8; c2++) {
         (function (r, c) {
-          var cell = el('button', 'oth-cell'), v = board[r][c], isLegal = legal[r + ',' + c];
+          var cell = el('button', 'oth-cell'), v = board[r][c], isLegal = ls.legal[r + ',' + c];
           cell.setAttribute('aria-label', 'Row ' + (r + 1) + ', column ' + (c + 1) +
             (v ? ', ' + (v === 1 ? 'black' : 'white') : isLegal ? ', legal move' : ''));
           if (v) cell.appendChild(disc(v));
@@ -443,21 +523,113 @@
       }
     root.appendChild(grid);
 
-    var ctr = el('div', 'oth-controls');
-    if (!over && !busy && !any) {
+    if (!over && !busy && !ls.any) {
       // in the JavaFX app you passed by clicking any empty square; this button does that click
-      var pass = el('button', 'oth-btn oth-btn--primary', 'No legal move: pass');
+      var pass = el('button', 'oth-btn oth-btn--primary oth-pass', 'No legal move: pass');
       pass.onclick = function () {
         for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) if (board[r][c] === 0) return handle(r, c);
       };
-      ctr.appendChild(pass);
+      var w = el('div', 'oth-controls');
+      w.appendChild(pass);
+      root.appendChild(w);
     }
-    var again = el('button', 'oth-btn' + (over ? ' oth-btn--primary' : ''), over ? 'Play again' : 'New game');
-    again.onclick = function () { start(mode); };
-    var change = el('button', 'oth-btn', 'Change mode');
-    change.onclick = function () { mode = null; render(); };
-    ctr.appendChild(again);
-    ctr.appendChild(change);
+  }
+
+  /** GUIRunner.java: a 1000×1000 window, header pane + 8×8 grid of 100px buttons. */
+  function renderOriginal() {
+    var board = othello ? othello.getBoard() : startBoard();
+    var frame = el('div', 'ocl');
+    var win = el('div', 'ocl-window');
+    win.setAttribute('aria-label', 'Othello, original JavaFX look');
+
+    var head = el('div', 'ocl-head');
+    head.appendChild(el('span', 'ocl-circle ocl-circle--black'));
+    head.appendChild(el('span', 'ocl-score ocl-score--black', String(count(board, 1))));
+    head.appendChild(el('span', 'ocl-title', 'Othello'));
+    head.appendChild(el('span', 'ocl-score ocl-score--white', String(count(board, 2))));
+    head.appendChild(el('span', 'ocl-circle ocl-circle--white'));
+    win.appendChild(head);
+    win.appendChild(el('div', 'ocl-divider'));
+
+    var ls = legalSquares(board);
+    var grid = el('div', 'ocl-grid');
+    for (var r2 = 0; r2 < 8; r2++)
+      for (var c2 = 0; c2 < 8; c2++) {
+        (function (r, c) {
+          var b = el('button', 'ocl-btn'), v = board[r][c], isLegal = ls.legal[r + ',' + c];
+          b.setAttribute('aria-label', 'Row ' + (r + 1) + ', column ' + (c + 1) +
+            (v ? ', ' + (v === 1 ? 'black' : 'white') : isLegal ? ', legal move' : ''));
+          if (v) b.appendChild(el('span', 'ocl-stone ' + (v === 1 ? 'ocl-stone--black' : 'ocl-stone--white')));
+          else if (isLegal) b.appendChild(el('span', 'ocl-legal'));
+          // as in the JavaFX app: only occupied squares lose their action, so with no legal move
+          // any empty square passes
+          if (!v && othello) b.onclick = function () { handle(r, c); };
+          grid.appendChild(b);
+        })(r2, c2);
+      }
+    win.appendChild(grid);
+
+    var d = !mode ? modeDialog() : dialogs[0];
+    if (d) win.appendChild(renderDialog(d));
+    frame.appendChild(win);
+    root.appendChild(frame);
+  }
+
+  function renderDialog(d) {
+    var shade = el('div', 'ocl-shade');
+    var box = el('div', 'ocl-dialog');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', d.title);
+    var bar = el('div', 'ocl-dialog-bar');
+    bar.appendChild(el('span', 'ocl-dots'));
+    bar.appendChild(el('span', 'ocl-dialog-title', d.title));
+    box.appendChild(bar);
+    var icon = function () { return el('span', 'ocl-icon ocl-icon--' + d.kind, d.kind === 'confirm' ? '?' : 'i'); };
+    if (d.header) {
+      var h = el('div', 'ocl-dialog-header');
+      h.appendChild(el('span', '', d.header));
+      h.appendChild(icon());
+      box.appendChild(h);
+    }
+    var body = el('div', 'ocl-dialog-body');
+    if (!d.header) body.appendChild(icon());
+    body.appendChild(el('span', '', d.text));
+    box.appendChild(body);
+    var btns = el('div', 'ocl-dialog-buttons');
+    d.buttons.forEach(function (bt) {
+      var b = el('button', 'ocl-dbtn' + (bt.primary ? ' ocl-dbtn--default' : ''), bt.label);
+      b.onclick = function () {
+        if (bt.action) bt.action();
+        else { dialogs.shift(); render(); }
+      };
+      btns.appendChild(b);
+    });
+    box.appendChild(btns);
+    shade.appendChild(box);
+    return shade;
+  }
+
+  function renderControls() {
+    var ctr = el('div', 'oth-controls');
+    if (mode) {
+      var over = othello.isGameEnd();
+      var again = el('button', 'oth-btn' + (over && skin === 'modern' ? ' oth-btn--primary' : ''), over ? 'Play again' : 'New game');
+      again.onclick = function () { start(mode); };
+      var change = el('button', 'oth-btn', 'Change mode');
+      change.onclick = function () { mode = null; othello = null; dialogs = []; messages = []; render(); };
+      ctr.appendChild(again);
+      ctr.appendChild(change);
+    }
+    var sw = el('button', 'oth-btn oth-btn--ghost', skin === 'modern' ? 'Switch to original look (2022)' : 'Switch to modern look');
+    sw.onclick = function () {
+      skin = skin === 'modern' ? 'original' : 'modern';
+      try { localStorage.setItem('othello.skin', skin); } catch (e) { /* ignore */ }
+      dialogs = [];
+      busy = false;
+      shownBoard = null;
+      render();
+    };
+    ctr.appendChild(sw);
     root.appendChild(ctr);
   }
 
@@ -477,5 +649,5 @@
   });
 
   // for the equivalence test against the Java classes
-  window.__othello22 = { Othello: Othello, KI: KI, Move: Move };
+  window.__othello22 = { Othello: Othello, KI: KI, Move: Move, JavaRandom: JavaRandom };
 })();

@@ -4,8 +4,8 @@ permalink: /fun/othello/
 author_profile: true
 ---
 
-<p class="oth-intro">The first game I programmed, in Java with a JavaFX interface (2022). Browsers can't run Java or JavaFX, so for this page I rebuilt it in JavaScript: the game logic from <code>Othello.java</code> and the AI from <code>KI.java</code> (it picks the move with the best square weight) are translated line by line, without changing the logic. Only the interface is new.</p>
-<p class="oth-intro">Black starts. Place a stone so that it sandwiches your opponent's stones in a line, and they flip to your colour. Dots show your legal moves.</p>
+<p class="oth-intro">The first game I programmed, in Java with a JavaFX interface (2022). Browsers can't run Java or JavaFX, so for this page I rebuilt it in JavaScript: the game logic from <code>Othello.java</code> and both AIs from <code>KI.java</code> are translated line by line, without changing the logic. You can play against the "random" AI my JavaFX app used (<code>guiNextMove</code>) or the weighted one that prefers corners and edges (<code>nextMove</code>). The interface is new, but you can switch to a rebuild of the original JavaFX look below the board.</p>
+<p class="oth-intro">Black starts. Place a stone so that it sandwiches your opponent's stones in a line, and they flip to your colour. Marked squares are your legal moves.</p>
 
 <div id="othello" class="othello"></div>
 
