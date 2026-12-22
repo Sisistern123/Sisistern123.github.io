@@ -1,0 +1,382 @@
+/* ==========================================================================
+   APP-STYLE LAYER
+   Rounded cards on a neutral background, a translucent header and pill-shaped
+   navigation. Loaded after the theme's own layout files, so removing this file
+   (and its line in assets/css/main.scss) restores the original look.
+   ========================================================================== */
+
+$card-radius: 18px;
+
+body {
+  background: var(--global-bg-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Header: translucent bar, pill links ---------- */
+
+.masthead {
+  background: color-mix(in srgb, var(--global-bg-color) 78%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+
+  &::after {
+    background: var(--global-border-color);
+  }
+}
+
+.masthead__menu-item,
+.greedy-nav {
+  background: transparent;
+}
+
+.greedy-nav {
+  .visible-links a {
+    margin: 0 0.15rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: var(--global-accent-soft-color);
+      color: var(--global-masthead-link-color-hover);
+    }
+  }
+
+  .masthead__menu-item--lg a {
+    font-size: 1.05em;
+    letter-spacing: -0.01em;
+  }
+
+  .masthead__menu-item--lg a:hover {
+    background: transparent;
+  }
+
+  button {
+    border-radius: 10px;
+    background-color: var(--global-card-bg-color);
+    color: var(--global-text-color);
+  }
+
+  .navicon,
+  .navicon::before,
+  .navicon::after {
+    background: var(--global-text-color) !important;
+  }
+
+  .hidden-links {
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-border-color);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    a {
+      margin: 0;
+      padding: 0.7rem 1.1rem;
+      border-radius: 0;
+
+      &:hover {
+        background: var(--global-accent-soft-color);
+      }
+    }
+  }
+}
+
+/* ---------- Desktop layout: wider fixed sidebar, content beside it ---------- */
+
+#main {
+  margin-top: 0.75em;
+}
+
+@media screen and (min-width: $sidebar-screen-min-width) {
+  .sidebar {
+    width: 275px;
+    max-width: 275px;
+    padding-right: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .page,
+  .archive {
+    float: none;
+    width: auto;
+    max-width: 820px;
+    margin-left: 305px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .page__footer footer {
+    margin-left: 305px;
+  }
+}
+
+/* ---------- Sidebar: profile card ---------- */
+
+.sidebar {
+  @include breakpoint($large) {
+    padding-right: 1rem;
+  }
+
+  > div[itemscope] {
+    background: var(--global-card-bg-color);
+    border-radius: $card-radius;
+    box-shadow: var(--global-shadow);
+    padding: 1.25rem 1.1rem 1rem;
+    margin-top: 0.75rem;
+  }
+
+  p,
+  li {
+    font-size: 0.8rem;
+  }
+}
+
+.author__avatar img {
+  @include breakpoint($large) {
+    border: 2px solid var(--global-accent-soft-color);
+  }
+}
+
+.sidebar .author__name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.author__bio {
+  color: var(--global-text-color-light);
+}
+
+.author__urls {
+  border-radius: 14px;
+  background: var(--global-card-bg-color);
+
+  @include breakpoint($large) {
+    background: transparent;
+  }
+
+  li {
+    // Let long lines (affiliation, location) wrap instead of being cut off
+    white-space: normal;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.15rem;
+    margin-bottom: 0.15rem;
+    padding: 0.3rem 0.4rem;
+    border-radius: 10px;
+    line-height: 1.35;
+    color: var(--global-text-color);
+
+    i {
+      flex: none;
+      margin-top: 0.15em;
+      color: var(--global-text-color-light);
+    }
+  }
+
+  li:has(a) {
+    padding: 0;
+  }
+
+  a {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 0.15rem;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0.3rem 0.4rem;
+    border-radius: 10px;
+    color: var(--global-text-color) !important;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--global-accent-soft-color);
+      color: var(--global-link-color) !important;
+    }
+  }
+
+  // Brand icons that disappear on a dark background
+  .fa-github,
+  .fa-x-twitter {
+    color: var(--global-text-color) !important;
+  }
+}
+
+.author__email-text {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.author__urls-wrapper .btn {
+  border-radius: 999px;
+}
+
+/* ---------- Main content: one big card ---------- */
+
+.page__inner-wrap {
+  background: var(--global-card-bg-color);
+  border-radius: $card-radius;
+  box-shadow: var(--global-shadow);
+  padding: 1.5rem 1.25rem;
+  margin-top: 0.75rem;
+
+  @include breakpoint($medium) {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.page__title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.page__content {
+  h2 {
+    border-bottom: none;
+    margin-top: 1.75em;
+    font-size: 1.3em;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+}
+
+.archive {
+  background: var(--global-card-bg-color);
+  border-radius: $card-radius;
+  box-shadow: var(--global-shadow);
+  padding: 1.5rem 1.25rem;
+  margin-top: 0.75rem;
+
+  @include breakpoint($medium) {
+    padding: 2rem 2.25rem;
+  }
+
+  h2.archive__subtitle,
+  > h2 {
+    border-bottom: none;
+  }
+
+  .list__item .archive__item {
+    padding: 0.25rem 0 1rem;
+    border-bottom: 1px solid var(--global-border-color);
+  }
+
+  .list__item:last-child .archive__item {
+    border-bottom: none;
+  }
+
+  .archive__item-title {
+    margin-top: 0.5rem;
+  }
+}
+
+/* ---------- "Fun" page tiles ---------- */
+
+.fun-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.page__content a.fun-tile,
+a.fun-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 150px;
+  padding: 1.25rem;
+  border-radius: $card-radius;
+  color: #fff !important;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .fun-tile__icon {
+    font-size: 1.6rem;
+    white-space: nowrap;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .fun-tile__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .fun-tile__text {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    line-height: 1.4;
+  }
+
+  .fun-tile__tag {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}
+
+.fun-tile--vocab {
+  background: linear-gradient(135deg, #e03131 0%, #c2255c 45%, #3b5bdb 55%, #6741d9 100%);
+}
+
+.fun-tile--akasha {
+  background: linear-gradient(135deg, #1098ad, #3b5bdb);
+}
+
+/* ---------- Footer ---------- */
+
+.page__footer {
+  background: transparent;
+  border-top: 1px solid var(--global-border-color);
+  color: var(--global-text-color-light);
+}
+
+/* ---------- Bongo cat: sits below the content unless there's room in the corner ---------- */
+
+@media only screen and (max-width: 1499px) {
+  html .bongocat {
+    position: static;
+    width: 200px;
+    margin: 0 auto 1.5rem;
+  }
+}
+
+@media screen and (min-width: $sidebar-screen-min-width) and (max-width: 1499px) {
+  html .bongocat {
+    margin: 0.5rem 0 1.5rem calc(305px + 820px - 200px);
+  }
+}
+
+@media only screen and (max-width: 1023px) {
+  .sidebar {
+    margin-top: 0;
+    // the theme's script pads the sidebar for the fixed desktop layout; not needed here
+    padding-top: 0 !important;
+  }
+}

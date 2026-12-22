@@ -26,33 +26,33 @@ $navicon-height             : 4px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Lavender light theme palette */
-$lav-bg                     : #e6e6ff;
-$lav-footer                 : #d6d6f7;
-$lav-text                   : #1e1433;
-$lav-text-muted             : #574a7a;
-$lav-link                   : #5b21b6;
-$lav-link-hover             : #4c1d95;
-$lav-link-visited           : #7c3aed;
-$lav-border                 : #c3c3ee;
-$lav-dark-border            : #a9a9e0;
+/* Light theme: neutral iOS-style greys with a violet accent */
+$ios-bg                     : #f2f2f7;
+$ios-card                   : #ffffff;
+$ios-text                   : #1c1c1e;
+$ios-text-muted             : #6e6e73;
+$ios-border                 : #e5e5ea;
+$accent                     : #6d28d9;
+$accent-hover               : #5b21b6;
 
-/* Default light theme for the site (lavender, #c7b3fc) */
 :root {
-    --global-base-color                 : #{$lav-text};
-    --global-bg-color                   : #{$lav-bg};
-    --global-footer-bg-color            : #{$lav-footer};
-    --global-border-color               : #{$lav-border};
-    --global-dark-border-color          : #{$lav-dark-border};
-    --global-code-background-color      : #f3eefe;
-    --global-code-text-color            : #{$lav-text};
-    --global-fig-caption-color          : #{$lav-text-muted};
-    --global-link-color                 : #{$lav-link};
-    --global-link-color-hover           : #{$lav-link-hover};
-    --global-link-color-visited         : #{$lav-link-visited};
-    --global-masthead-link-color        : #{$lav-text};
-    --global-masthead-link-color-hover  : #{$lav-link};
-    --global-text-color                 : #{$lav-text};
-    --global-text-color-light           : #{$lav-text-muted};
-    --global-thead-color                : #{$lav-footer};
+    --global-base-color                 : #{$ios-text};
+    --global-bg-color                   : #{$ios-bg};
+    --global-card-bg-color              : #{$ios-card};
+    --global-accent-soft-color          : #efe9fd;
+    --global-footer-bg-color            : #{$ios-bg};
+    --global-border-color               : #{$ios-border};
+    --global-dark-border-color          : #d1d1d6;
+    --global-code-background-color      : #f2f2f7;
+    --global-code-text-color            : #{$ios-text};
+    --global-fig-caption-color          : #{$ios-text-muted};
+    --global-link-color                 : #{$accent};
+    --global-link-color-hover           : #{$accent-hover};
+    --global-link-color-visited         : #{$accent};
+    --global-masthead-link-color        : #{$ios-text};
+    --global-masthead-link-color-hover  : #{$accent};
+    --global-text-color                 : #{$ios-text};
+    --global-text-color-light           : #{$ios-text-muted};
+    --global-thead-color                : #{$ios-bg};
+    --global-shadow                     : 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.05);
 }

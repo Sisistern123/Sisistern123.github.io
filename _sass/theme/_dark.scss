@@ -34,22 +34,25 @@ $navicon-height             : 4px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Dark theme for the site */
+/* Dark theme: true black with raised grey cards and a violet accent */
 html[data-theme="dark"] {
-    --global-base-color                 : #{$background};
-    --global-bg-color                   : #{$background};
-    --global-footer-bg-color            : #{$background};
-    --global-border-color               : #{$light-gray};
-    --global-dark-border-color          : #{$background-light};
-    --global-code-background-color      : #fafafa;
-    --global-code-text-color            : #{$darker-gray};
-    --global-fig-caption-color          : #{$light-gray};
+    --global-base-color                 : #000000;
+    --global-bg-color                   : #000000;
+    --global-card-bg-color              : #1c1c1e;
+    --global-accent-soft-color          : #2a2140;
+    --global-footer-bg-color            : #000000;
+    --global-border-color               : #2c2c2e;
+    --global-dark-border-color          : #3a3a3c;
+    --global-code-background-color      : #2c2c2e;
+    --global-code-text-color            : #f2f2f7;
+    --global-fig-caption-color          : #98989d;
     --global-link-color                 : #{$link};
     --global-link-color-hover           : #{$link-hover};
-    --global-link-color-visited         : #{$link-visited};
-    --global-masthead-link-color        : #{$text};
-    --global-masthead-link-color-hover  : #{$link-hover};
-    --global-text-color                 : #{$text};
-    --global-text-color-light           : #{$text-muted};
-    --global-thead-color                : #{$background-lighter};
+    --global-link-color-visited         : #{$link};
+    --global-masthead-link-color        : #f2f2f7;
+    --global-masthead-link-color-hover  : #{$link};
+    --global-text-color                 : #f2f2f7;
+    --global-text-color-light           : #98989d;
+    --global-thead-color                : #2c2c2e;
+    --global-shadow                     : none;
 }
